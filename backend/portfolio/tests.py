@@ -25,9 +25,14 @@ def seeded_db(db) -> None:
 @pytest.mark.django_db
 class TestPortfolioAPI:
     def test_health_endpoint(self, api_client: APIClient) -> None:
-        response = api_client.get(reverse('portfolio:health'))
+        response = api_client.get(
+            reverse('portfolio:health'),
+            HTTP_ORIGIN='http://127.0.0.1:5173',
+        )
         assert response.status_code == status.HTTP_200_OK
         assert response.json()['status'] == 'ok'
+        assert response.json()['env_connected'] is True
+        assert response['Access-Control-Allow-Origin'] == 'http://127.0.0.1:5173'
 
     def test_portfolio_overview_contains_seeded_resume_data(
         self, api_client: APIClient, seeded_db: None

@@ -42,19 +42,19 @@ Vite reads `VITE_BACKEND_URL` and `VITE_API_BASE_URL` from `frontend/.env` and p
 
 ## Render Deployment
 
-The repository includes `render.yaml`, `backend/Procfile`, and `backend/build.sh`:
+The repository includes `render.yaml`, root `Procfile`, `backend/Procfile`, and `backend/build.sh`:
 
 - **Backend Web Service (`praful-portfolio-api`)**:
   - **Root Directory**: `backend`
-  - **Build Command**: `./build.sh` (`pip install -r requirements.txt`, `collectstatic --no-input`, `migrate --no-input`, `seed_portfolio`)
-  - **Start Command**: `gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120`
+  - **Build Command**: `bash build.sh` (`pip install -r requirements.txt`, `collectstatic --no-input`, `migrate --no-input`, `seed_portfolio`)
+  - **Start Command**: `gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120` (or from repo root using root `Procfile`: `gunicorn --chdir backend config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120`)
   - **Health Check Path**: `/api/health/`
-  - **Environment Variables**: `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=False`, `DJANGO_CORS_ALLOW_ALL=True` (or `FRONTEND_URL` / `DJANGO_CORS_ALLOWED_ORIGINS`), and optional `DATABASE_URL`
+  - **Environment Variables**: `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=False`, `FRONTEND_URL=https://praful-portfolio-web.onrender.com`, `DJANGO_CORS_ALLOW_ALL=True` (or `DJANGO_CORS_ALLOWED_ORIGINS`), and optional `DATABASE_URL`
 - **Frontend Static Site (`praful-portfolio-web`)**:
   - **Root Directory**: `frontend`
   - **Build Command**: `npm install && npm run build`
   - **Publish Directory**: `dist`
-  - **Environment Variable**: `VITE_API_BASE_URL=https://praful-portfolio-api.onrender.com/api`
+  - **Environment Variables**: `VITE_BACKEND_URL=https://praful-portfolio-api.onrender.com`, `VITE_API_BASE_URL=https://praful-portfolio-api.onrender.com/api`
 
 ## Verification
 

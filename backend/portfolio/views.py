@@ -39,12 +39,14 @@ class HealthCheckView(APIView):
     """Lightweight liveness probe for the Django API."""
 
     def get(self, request: Request) -> Response:
-        return Response(
-            {
-                'status': 'ok',
-                'service': 'praful-sonwane-portfolio-api',
-            }
-        )
+        data: dict[str, object] = {
+            'status': 'ok',
+            'service': 'praful-sonwane-portfolio-api',
+            'env_connected': True,
+        }
+        if settings.DEBUG:
+            data['cors_allowed_origins'] = settings.CORS_ALLOWED_ORIGINS
+        return Response(data)
 
 
 class PortfolioOverviewView(APIView):

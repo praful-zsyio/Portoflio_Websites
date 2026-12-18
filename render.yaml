@@ -3,7 +3,7 @@ services:
     name: praful-portfolio-api
     runtime: python
     rootDir: backend
-    buildCommand: "./build.sh"
+    buildCommand: "bash build.sh"
     startCommand: "gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120"
     healthCheckPath: /api/health/
     envVars:
@@ -13,6 +13,8 @@ services:
         value: "False"
       - key: DJANGO_SECRET_KEY
         generateValue: true
+      - key: FRONTEND_URL
+        value: https://praful-portfolio-web.onrender.com
       - key: DJANGO_CORS_ALLOW_ALL
         value: "True"
 
@@ -27,5 +29,7 @@ services:
         source: /*
         destination: /index.html
     envVars:
+      - key: VITE_BACKEND_URL
+        value: https://praful-portfolio-api.onrender.com
       - key: VITE_API_BASE_URL
         value: https://praful-portfolio-api.onrender.com/api

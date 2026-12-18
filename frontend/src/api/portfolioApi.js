@@ -1,4 +1,10 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL ?? '/api';
+const RAW_BACKEND_URL = (import.meta.env.VITE_BACKEND_URL || '').trim().replace(/\/+$/, '');
+const RAW_API_BASE = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+const API_BASE = RAW_API_BASE || (RAW_BACKEND_URL ? `${RAW_BACKEND_URL}/api` : '/api');
+
+export function getApiBaseUrl() {
+  return API_BASE;
+}
 
 async function parseJsonSafe(response) {
   const raw = await response.text();
