@@ -4,8 +4,10 @@ import os
 from pathlib import Path
 
 import dj_database_url
+from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / '.env', override=False)
 
 SECRET_KEY = os.environ.get(
     'DJANGO_SECRET_KEY',
@@ -111,7 +113,7 @@ CORS_ALLOWED_ORIGINS = [
     'http://127.0.0.1:4173',
 ]
 frontend_url = os.environ.get('FRONTEND_URL', '').strip()
-if frontend_url:
+if frontend_url and frontend_url not in CORS_ALLOWED_ORIGINS:
     CORS_ALLOWED_ORIGINS.append(frontend_url)
 for origin in os.environ.get('DJANGO_CORS_ALLOWED_ORIGINS', '').split(','):
     cleaned = origin.strip()

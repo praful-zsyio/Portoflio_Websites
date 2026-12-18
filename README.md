@@ -38,7 +38,7 @@ npm install
 npm run dev
 ```
 
-Vite proxies `/api` requests to `http://127.0.0.1:8000` in development (`frontend/vite.config.js`).
+Vite reads `VITE_BACKEND_URL` and `VITE_API_BASE_URL` from `frontend/.env` and proxies `/api` requests to `http://127.0.0.1:8000` in development (`frontend/vite.config.js`), while Django reads `backend/.env` via `python-dotenv` (`FRONTEND_URL`, `DJANGO_CORS_ALLOWED_ORIGINS`, `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`). Both `.env` files are excluded by `.gitignore`.
 
 ## Render Deployment
 
