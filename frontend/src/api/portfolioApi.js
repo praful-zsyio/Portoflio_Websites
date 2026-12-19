@@ -1,6 +1,13 @@
+const DEFAULT_PROD_API_BASE = 'https://portoflio-websites-4.onrender.com/api';
 const RAW_BACKEND_URL = (import.meta.env.VITE_BACKEND_URL || '').trim().replace(/\/+$/, '');
 const RAW_API_BASE = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
-const API_BASE = RAW_API_BASE || (RAW_BACKEND_URL ? `${RAW_BACKEND_URL}/api` : '/api');
+const API_BASE =
+  RAW_API_BASE ||
+  (RAW_BACKEND_URL
+    ? `${RAW_BACKEND_URL}/api`
+    : import.meta.env.PROD
+      ? DEFAULT_PROD_API_BASE
+      : '/api');
 
 export function getApiBaseUrl() {
   return API_BASE;

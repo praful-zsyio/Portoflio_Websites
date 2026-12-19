@@ -54,7 +54,22 @@ The repository includes `render.yaml`, root `Procfile`, `backend/Procfile`, and 
   - **Root Directory**: `frontend`
   - **Build Command**: `npm install && npm run build`
   - **Publish Directory**: `dist`
-  - **Environment Variables**: `VITE_BACKEND_URL=https://praful-portfolio-api.onrender.com`, `VITE_API_BASE_URL=https://praful-portfolio-api.onrender.com/api`
+  - **Environment Variables**: `VITE_BACKEND_URL=https://portoflio-websites-4.onrender.com`, `VITE_API_BASE_URL=https://portoflio-websites-4.onrender.com/api`
+
+## Vercel Deployment (Frontend)
+
+The frontend includes `frontend/vercel.json` for SPA route rewrites and defaults to `https://portoflio-websites-4.onrender.com/api` in production builds:
+
+```powershell
+cd frontend
+npx vercel --prod
+```
+
+In Vercel Dashboard (if connecting GitHub directly):
+- **Root Directory**: `frontend`
+- **Build Command**: `npm run build`
+- **Output Directory**: `dist`
+- **Environment Variables**: `VITE_BACKEND_URL=https://portoflio-websites-4.onrender.com`, `VITE_API_BASE_URL=https://portoflio-websites-4.onrender.com/api`
 
 ## Verification
 
