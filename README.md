@@ -47,7 +47,7 @@ The repository includes `render.yaml`, root `Procfile`, `backend/Procfile`, and 
 - **Backend Web Service (`praful-portfolio-api`)**:
   - **Root Directory**: `backend`
   - **Build Command**: `bash build.sh` (`pip install -r requirements.txt`, `collectstatic --no-input`, `migrate --no-input`, `seed_portfolio`)
-  - **Start Command**: `gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120` (or from repo root using root `Procfile`: `gunicorn --chdir backend config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120`)
+  - **Start Command**: `gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120` (do **not** pass `--chdir backend` when Root Directory is `backend`; root `Procfile` uses `sh -c 'if [ -d backend ]; then cd backend; fi; exec gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120'`)
   - **Health Check Path**: `/api/health/`
   - **Environment Variables**: `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=False`, `FRONTEND_URL=https://praful-portfolio-web.onrender.com`, `DJANGO_CORS_ALLOW_ALL=True` (or `DJANGO_CORS_ALLOWED_ORIGINS`), and optional `DATABASE_URL`
 - **Frontend Static Site (`praful-portfolio-web`)**:
