@@ -262,3 +262,10 @@ class TestPortfolioAPI:
             reverse('portfolio:creator-reels-delete', kwargs={'pk': reel_id})
         )
         assert del_res.status_code == status.HTTP_204_NO_CONTENT
+
+    def test_wsgi_compatibility_entrypoints_are_callable(self) -> None:
+        from config.wsgi import application as config_app
+        from your_application.wsgi import application as compat_app
+
+        assert callable(config_app)
+        assert compat_app is config_app
